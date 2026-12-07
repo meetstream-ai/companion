@@ -136,7 +136,7 @@ async def _launch(authed_client, monkeypatch):
 
     assert (await authed_client.put("/api/agent/api-key", json={"meetstream_api_key": "ms_test"})).status_code == 200
     r = await authed_client.post("/api/meetings", params={"deploy_bot": "true"}, json={
-        "meeting_url": "https://meet.google.com/abc-defg-hij", "title": "Launched", "platform": "google_meet",
+        "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "title": "Launched", "platform": "google_meet",
     })
     assert r.status_code == 201, r.text
     meeting = r.json()

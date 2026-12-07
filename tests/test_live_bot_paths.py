@@ -44,7 +44,7 @@ async def test_pipeline_records_readable_error_when_transcript_missing(monkeypat
     org_id = uuid.UUID(settings.DEFAULT_ORG_ID)
     async with AsyncSessionLocal() as db:
         meeting = await MeetingRepository(db).create(
-            org_id=org_id, meeting_url="https://meet.google.com/abc-defg-hij", title="silent", platform="google_meet",
+            org_id=org_id, meeting_url="https://meet.google.com/qhv-rnzw-ktp", title="silent", platform="google_meet",
         )
         await db.commit()
         meeting_id = meeting.id
@@ -68,7 +68,7 @@ async def test_stop_sets_ended_at_without_a_webhook(authed_client, monkeypatch):
     monkeypatch.setattr(meetings_api.meetstream_client, "remove_bot", fake_remove_bot)
 
     r = await authed_client.post("/api/meetings", params={"deploy_bot": "false"}, json={
-        "meeting_url": "https://meet.google.com/abc-defg-hij", "title": "t", "platform": "google_meet",
+        "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "title": "t", "platform": "google_meet",
     })
     assert r.status_code == 201, r.text
     meeting_id = r.json()["id"]
@@ -146,7 +146,7 @@ async def test_api_timestamps_carry_an_explicit_utc_offset(authed_client):
     every "Saved …" and meeting time shifted by the viewer's UTC offset.
     """
     r = await authed_client.post("/api/meetings", params={"deploy_bot": "false"}, json={
-        "meeting_url": "https://meet.google.com/abc-defg-hij", "title": "tz", "platform": "google_meet",
+        "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "title": "tz", "platform": "google_meet",
     })
     assert r.status_code == 201, r.text
     created_at = r.json()["created_at"]
@@ -175,7 +175,7 @@ async def test_action_item_owner_due_date_and_priority_are_editable(authed_clien
 
     org_id = uuid.UUID(settings.DEFAULT_ORG_ID)
     async with AsyncSessionLocal() as db:
-        meeting = await MeetingRepository(db).create(org_id=org_id, meeting_url="https://meet.google.com/abc-defg-hij", title="t", platform="google_meet")
+        meeting = await MeetingRepository(db).create(org_id=org_id, meeting_url="https://meet.google.com/qhv-rnzw-ktp", title="t", platform="google_meet")
         await db.flush()
         from datetime import date as _date
         item = await ActionItemRepository(db).create(

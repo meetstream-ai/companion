@@ -89,7 +89,7 @@ async def test_agents_and_bots_use_the_saved_address(authed_client, monkeypatch)
         return {"bot_id": "bot-addr", "transcript_id": "tr-a"}
 
     monkeypatch.setattr(meetings_api.meetstream_client, "create_bot", create_bot)
-    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/abc-defg-hij"})
+    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/qhv-rnzw-ktp"})
     assert r.status_code == 201, r.text
     # MeetStream's webhooks and the agent's memory tools both go to it.
     assert created["callback_url"] == "https://abc.trycloudflare.com/api/webhooks/meetstream"

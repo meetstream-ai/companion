@@ -646,7 +646,7 @@ async def test_bad_meeting_urls_and_missing_key_do_not_create_ghost_meetings(aut
         r = await authed_client.post("/api/meetings", json={"meeting_url": url})
         assert r.status_code in (400, 422), (url, r.status_code)
     # deploy_bot defaults on and no MeetStream key is set in tests -> 400, no row.
-    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/abc-defg-hij"})
+    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/qhv-rnzw-ktp"})
     assert r.status_code == 400 and "MeetStream" in r.text
     after = len((await authed_client.get("/api/meetings")).json())
     assert after == before, "a failed launch left a meeting behind"
@@ -654,7 +654,7 @@ async def test_bad_meeting_urls_and_missing_key_do_not_create_ghost_meetings(aut
 
 @pytest.mark.asyncio
 async def test_meeting_can_be_registered_without_deploying_a_bot(authed_client):
-    r = await authed_client.post("/api/meetings?deploy_bot=false", json={"meeting_url": "https://zoom.us/j/123456789"})
+    r = await authed_client.post("/api/meetings?deploy_bot=false", json={"meeting_url": "https://zoom.us/j/95028437166"})
     assert r.status_code == 201, r.text
     assert r.json()["meeting_url"].startswith("https://zoom.us/")
 
