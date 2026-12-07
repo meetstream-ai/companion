@@ -116,7 +116,7 @@ async def test_the_join_message_matches_the_mode(authed_client, monkeypatch, mod
         return {"bot_id": "bot-launch", "transcript_id": "tr-1"}
 
     monkeypatch.setattr(meetings_api.meetstream_client, "create_bot", create_bot)
-    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/abc-defg-hij", "title": "Sync"})
+    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "title": "Sync"})
     assert r.status_code == 201, r.text
     # The agent joins in both modes - chat mode is how it answers, not whether it listens.
     assert created["agent_config_id"] == "ag-1"

@@ -61,7 +61,7 @@ async def test_member_can_add_and_edit_but_not_delete_by_default():
 async def test_member_is_blocked_from_every_restricted_area_by_default():
     async with _workspace_with_member() as (owner, member):
         meeting = (await owner.post("/api/meetings", params={"deploy_bot": "false"}, json={
-            "meeting_url": "https://meet.google.com/abc-defg-hij", "title": "t", "platform": "google_meet",
+            "meeting_url": "https://meet.google.com/qhv-rnzw-ktp", "title": "t", "platform": "google_meet",
         })).json()
         assert (await member.delete(f"/api/meetings/{meeting['id']}")).status_code == 403
         assert (await member.get("/api/export/workspace")).status_code == 403

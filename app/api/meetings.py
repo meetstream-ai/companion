@@ -209,7 +209,7 @@ def normalise_meeting_url(raw: str) -> str:
     parsed = urlparse(value)
     host = (parsed.hostname or "").lower()
     if parsed.scheme not in ("http", "https") or not host:
-        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Enter the meeting link, e.g. https://meet.google.com/abc-defg-hij")
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Enter the meeting link, e.g. https://meet.google.com/qhv-rnzw-ktp")
     if not any(host == h or host.endswith("." + h) for h in MEETING_HOSTS):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

@@ -178,7 +178,7 @@ async def test_a_placeholder_already_saved_on_meetstream_is_repaired_at_launch(a
         return {"bot_id": "bot-repair", "transcript_id": "tr-r"}
 
     monkeypatch.setattr(meetings_api.meetstream_client, "create_bot", create_bot)
-    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/abc-defg-hij"})
+    r = await authed_client.post("/api/meetings", json={"meeting_url": "https://meet.google.com/qhv-rnzw-ktp"})
     assert r.status_code == 201, r.text
     model = next(u["model"] for u in state["updates"] if u["model"])
     assert model["system_prompt"] == 'Only answer "Ada".'
