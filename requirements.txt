@@ -35,7 +35,7 @@ numpy>=1.26.0
 # adding a provider a code change rather than a dependency change.
 
 # ---- Documents ----
-pypdf==6.21.4
+pypdf==7.2.0
 
 # ---- HTTP Client ----
 httpx==0.28.1
